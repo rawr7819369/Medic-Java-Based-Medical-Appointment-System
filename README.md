@@ -297,4 +297,5 @@ This is an academic project. For educational purposes only.
 cd "OneDrive\Documents\FINALPROJ_Advanced OOP"
 javac -d . src\Main.java src\SimpleMain.java src\TestSwingUI.java src\model\*.java src\service\*.java src\ui\*.java src\ui\swing\*.java src\util\*.java
 java Main#   M e d i c - J a v a - B a s e d - M e d i c a l - A p p o i n t m e n t - S y s t e m  
+ #   M e d i c - J a v a - B a s e d - M e d i c a l - A p p o i n t m e n t - S y s t e m  
  
