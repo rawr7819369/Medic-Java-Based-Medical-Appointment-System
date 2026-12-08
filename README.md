@@ -1,301 +1,168 @@
-# 🩺 MediConnect+ Smart Medical Appointment System
+# MediConnect+ – Smart Medical Appointment System
 
-> **Advanced Object-Oriented Programming Final Project**  
-> **Language:** Java  
-> **Paradigm:** Full Object-Oriented Programming  
-> **Storage:** MySQL Database with In-Memory Caching  
+A Java-based medical appointment management system developed using Object-Oriented Programming (OOP) principles, featuring MySQL database integration, role-based access, medical record management, and accessibility-focused functionality.
 
-## 📋 Project Overview
+## Project Overview
 
-MediConnect+ is a comprehensive medical appointment management system designed to demonstrate advanced OOP principles including Encapsulation, Inheritance, Polymorphism, and Abstraction. The system provides role-based access for Administrators, Doctors, and Patients with a focus on accessibility and user experience.
+MediConnect+ is a medical appointment management system designed to streamline interactions between administrators, doctors, and patients. It provides a centralized platform for managing appointments, patient information, medical records, and prescriptions.
 
-## 🏗️ System Architecture
+The system demonstrates core Object-Oriented Programming concepts, including Encapsulation, Inheritance, Polymorphism, and Abstraction, while incorporating accessibility features to improve usability for different users.
 
-### Package Structure
-```
-src/
-├── model/          # Data models and entities
-├── service/        # Business logic services
-├── ui/             # User interface screens
-├── util/           # Utility classes
-└── Main.java       # Application entry point
-```
+## Tech Stack
 
-### Core Components
+- **Programming Language:** Java
+- **Database:** MySQL
+- **Database Integration:** JDBC
+- **Architecture:** Model-View-Controller (MVC)
+- **Programming Paradigm:** Object-Oriented Programming (OOP)
+- **Storage:** MySQL with In-Memory Caching
 
-#### Model Classes (OOP Implementation)
-- **`User`** (Abstract) - Base class for all user types
-- **`Admin`** - System administrators
-- **`Doctor`** - Medical professionals
-- **`Patient`** - Patients
-- **`Appointment`** - Appointment management
-- **`MedicalRecord`** - Medical records
-- **`Prescription`** - Prescription management
+## Key Features
 
-#### Service Classes (Business Logic)
-- **`LoginService`** - Authentication and user management
-- **`RegistrationService`** - User registration
-- **`AppointmentService`** - Appointment operations
-- **`ReportService`** - Report generation
-- **`AccessibilityService`** - Accessibility features
+### User Management
+- Role-based authentication for Administrators, Doctors, and Patients.
+- Patient registration and account management.
+- User profile management.
 
-#### UI Classes (User Interface)
-- **`LoginScreen`** - Login and registration
-- **`AdminDashboard`** - Administrator interface
-- **`DoctorDashboard`** - Doctor interface
-- **`PatientHomeScreen`** - Patient interface
+### Appointment Management
+- Book medical appointments.
+- View appointment schedules.
+- Manage and cancel appointments.
+- Monitor appointment records.
 
-#### Utility Classes
-- **`DataStore`** - In-memory data management with database integration
-- **`DatabaseConnection`** - MySQL database connection manager
-- **`InputValidator`** - Input validation
-- **`ConsolePrinter`** - Formatted console output
+### Medical Records and Prescriptions
+- Maintain patient medical histories.
+- Create and manage medical records.
+- Generate and manage prescriptions.
 
-#### Database Service
-- **`DatabaseService`** - CRUD operations for all entities
-
-## 🚀 Features
-
-### Core Functionality
-- **User Authentication** - Role-based login system
-- **Appointment Management** - Booking, viewing, cancellation
-- **Medical Records** - Patient history and records
-- **Prescription Management** - Medication tracking
-- **Report Generation** - System and appointment reports
+### Admin Dashboard
+- Manage doctor and patient accounts.
+- Monitor all appointments.
+- View system statistics.
+- Generate administrative reports.
 
 ### Accessibility Features
-- **Font Size Adjustment** - Small, Medium, Large, Extra Large
-- **Theme Selection** - Light, Dark, High Contrast, Blue, Green
-- **Text-to-Speech** - Audio assistance
-- **Voice Assistance** - Voice commands
-- **Large Buttons** - Enhanced interaction
-- **Screen Reader** - Audio descriptions
+- Adjustable font sizes.
+- Multiple themes, including Light, Dark, and High Contrast.
+- Text-to-speech assistance.
+- Voice assistance and commands.
+- Enhanced button sizes.
+- Screen reader support.
 
-### User Roles
+## System Architecture
 
-#### Administrator
-- Manage doctors and patients
-- View all appointments
-- Generate system reports
-- System statistics and oversight
+The project follows a modular structure that separates data models, business logic, user interfaces, and utility functions.
 
-#### Doctor
-- View appointment schedule
-- Manage patient records
-- Create prescriptions
-- Medical record management
+```text
+MediConnect+/
+└── src/
+    ├── model/
+    │   ├── User.java
+    │   ├── Admin.java
+    │   ├── Doctor.java
+    │   ├── Patient.java
+    │   ├── Appointment.java
+    │   ├── MedicalRecord.java
+    │   └── Prescription.java
+    ├── service/
+    │   ├── LoginService.java
+    │   ├── RegistrationService.java
+    │   ├── AppointmentService.java
+    │   ├── ReportService.java
+    │   └── AccessibilityService.java
+    ├── ui/
+    │   ├── LoginScreen.java
+    │   ├── AdminDashboard.java
+    │   ├── DoctorDashboard.java
+    │   └── PatientHomeScreen.java
+    ├── util/
+    │   ├── DataStore.java
+    │   ├── DatabaseConnection.java
+    │   ├── InputValidator.java
+    │   └── ConsolePrinter.java
+    └── Main.java
+```
 
-#### Patient
-- Book appointments
-- View medical history
-- Profile management
-- Appointment tracking
-
-## 🛠️ Installation & Setup
+## Installation and Setup
 
 ### Prerequisites
-- Java 8 or higher
-- MySQL Server (XAMPP includes this)
-- Command line interface
 
-### Database Setup
-Before running the application, set up the MySQL database:
-1. Start MySQL in XAMPP Control Panel
-2. Import the database schema:
-   ```bash
-   mysql -u root -p < create_database.sql
-   ```
-   Or use phpMyAdmin to import `create_database.sql`
-3. The application will automatically connect to the database on startup
+- Java JDK 8 or higher
+- MySQL Server
+- XAMPP or another MySQL environment
+- Command Prompt or terminal
 
-See `DATABASE_SETUP.md` for detailed database setup instructions.
+### 1. Clone the Repository
 
-### Running the Application
+```bash
+git clone <your-repository-url>
+cd MediConnect
+```
 
-1. **Compile the application:**
-   ```bash
-   javac -d . src/*.java src/model/*.java src/service/*.java src/ui/*.java src/util/*.java
-   ```
+### 2. Set Up the Database
 
-2. **Run the application:**
-   ```bash
-   java src.Main
-   ```
+1. Start MySQL through XAMPP or your preferred database environment.
+2. Open phpMyAdmin or MySQL Workbench.
+3. Import the `create_database.sql` file.
+4. Verify the database connection settings in the application.
 
-### Default Login Credentials
+For additional instructions, refer to `DATABASE_SETUP.md`.
 
-#### Administrator
-- **Username:** `admin`
-- **Password:** `Admin123!`
-- **Role:** Admin
+### 3. Compile the Application
 
-#### Doctor
-- **Username:** `doctor`
-- **Password:** `Doctor123!`
-- **Role:** Doctor
+Run the following command from the project directory:
 
-#### Patient
-- **Username:** `patient`
-- **Password:** `Patient123!`
-- **Role:** Patient
+```bash
+javac -d . src\Main.java src\SimpleMain.java src\TestSwingUI.java src\model\*.java src\service\*.java src\ui\*.java src\ui\swing\*.java src\util\*.java
+```
 
-## 📱 Screen Flow
+### 4. Run the Application
 
-### 1. Login Screen
-- Username and password authentication
-- Role selection (Admin, Doctor, Patient)
-- Registration for new patients
-- Forgot password functionality
-- Accessibility settings
+```bash
+java Main
+```
 
-### 2. Registration Screen (Patient)
-- Personal information collection
-- Medical information (age, gender, blood type)
-- Emergency contact details
-- Accessibility options
+## Object-Oriented Programming Principles
 
-### 3. Admin Dashboard
-- Doctor management (add, view, remove)
-- Patient management (view, approve, deactivate)
-- Appointment oversight
-- Report generation
-- System statistics
+The system demonstrates the four fundamental OOP principles:
 
-### 4. Doctor Dashboard
-- Schedule management
-- Patient list and records
-- Medical record creation
-- Prescription management
-- Appointment handling
+- **Encapsulation** – Uses private fields and public getters and setters to protect data.
+- **Inheritance** – Uses an abstract `User` class as the base for Admin, Doctor, and Patient classes.
+- **Polymorphism** – Implements method overriding and dynamic method resolution.
+- **Abstraction** – Separates implementation details through abstract classes and service layers.
 
-### 5. Patient Home Screen
-- Appointment booking
-- Medical history access
-- Profile management
-- Appointment tracking
+## Design Patterns
 
-## 🔧 OOP Principles Implementation
+- **Singleton Pattern** – Used in DataStore and AccessibilityService.
+- **Service Layer Pattern** – Separates business logic from the user interface.
+- **MVC Architecture** – Organizes the application into models, views, and controllers.
 
-### Encapsulation
-- Private fields with public getters/setters
-- Data validation in model classes
-- Service layer abstraction
+## Testing
 
-### Inheritance
-- `User` abstract base class
-- `Admin`, `Doctor`, `Patient` inheritance
-- Method overriding and polymorphism
+The system includes manual testing scenarios covering:
 
-### Polymorphism
-- Interface-based service design
-- Method overriding in subclasses
-- Runtime method resolution
+- User authentication and registration.
+- Appointment booking and cancellation.
+- Medical record creation and viewing.
+- Prescription management.
+- Report generation.
+- Accessibility feature functionality.
 
-### Abstraction
-- Abstract `User` class
-- Service layer abstraction
-- UI component abstraction
+## Project Purpose
 
-## 🧪 Testing
+This project demonstrates the practical application of advanced Object-Oriented Programming concepts in developing a database-driven medical appointment system, with an emphasis on modular architecture, data management, role-based functionality, and accessibility.
 
-### Manual Testing
-1. **Login Testing** - Test all user roles
-2. **Appointment Testing** - Book, view, cancel appointments
-3. **Medical Records** - Create and view records
-4. **Accessibility** - Test all accessibility features
-5. **Report Generation** - Generate various reports
-
-### Test Scenarios
-- User registration and login
-- Appointment booking and management
-- Medical record creation and viewing
-- Report generation and export
-- Accessibility feature testing
-
-## 📊 System Statistics
-
-The system tracks and displays:
-- Total users (Admins, Doctors, Patients)
-- Appointment statistics
-- Medical record counts
-- Prescription tracking
-- System performance metrics
-
-## 🎯 Key Features Demonstrated
-
-### Object-Oriented Design
-- **Abstract Classes** - User base class
-- **Inheritance** - Role-based user types
-- **Polymorphism** - Dynamic method resolution
-- **Encapsulation** - Data protection and validation
-
-### Design Patterns
-- **Singleton Pattern** - DataStore and AccessibilityService
-- **Service Layer Pattern** - Business logic separation
-- **MVC Pattern** - Model-View-Controller architecture
-
-### Accessibility Compliance
-- **WCAG Guidelines** - Web Content Accessibility Guidelines
-- **Screen Reader Support** - Audio descriptions
-- **Keyboard Navigation** - Full keyboard support
-- **High Contrast Mode** - Visual accessibility
-
-## 📝 Documentation
-
-### Code Documentation
-- Comprehensive JavaDoc comments
-- Method and class documentation
-- Parameter and return value descriptions
-- Usage examples and notes
-
-### User Manual
-- Step-by-step usage instructions
-- Feature explanations
-- Troubleshooting guide
-- Accessibility feature guide
-
-## 🔮 Future Enhancements
-
-### Potential Improvements
-- Database integration (MySQL, PostgreSQL)
-- Web-based interface (Spring Boot)
-- Mobile application (Android/iOS)
-- Real-time notifications
-- Advanced reporting and analytics
-- Integration with medical devices
-
-### Technical Enhancements
-- Unit testing framework (JUnit)
-- Integration testing
-- Performance optimization
-- Security enhancements
-- API development
-
-## 👥 Development Team
+## Development Team
 
 **MediConnect+ Development Team**
-- Advanced Object-Oriented Programming
-- Java Development
-- System Architecture Design
-- User Experience Design
 
-## 📄 License
+*Advanced Object-Oriented Programming Final Project*
 
-This project is developed for educational purposes as part of the Advanced Object-Oriented Programming course.
+## License
 
-## 🤝 Contributing
-
-This is an academic project. For educational purposes only.
+This project was developed for academic and educational purposes.
 
 ---
 
 **MediConnect+ Smart Medical Appointment System**  
-*Advanced Object-Oriented Programming Final Project*  
-*Version 1.0 - Java Implementation*
-
-
-cd "OneDrive\Documents\FINALPROJ_Advanced OOP"
-javac -d . src\Main.java src\SimpleMain.java src\TestSwingUI.java src\model\*.java src\service\*.java src\ui\*.java src\ui\swing\*.java src\util\*.java
-java Main#   M e d i c - J a v a - B a s e d - M e d i c a l - A p p o i n t m e n t - S y s t e m  
- #   M e d i c - J a v a - B a s e d - M e d i c a l - A p p o i n t m e n t - S y s t e m  
- 
+*Java | MySQL | Object-Oriented Programming*
